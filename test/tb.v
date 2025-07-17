@@ -28,11 +28,19 @@ module tb ();
   assign pwm1_out = uo_out[1];
   assign pwm0_out = uo_out[0];
   wire [7:0] debug_enc = uio_out;
+  `ifdef GL_TEST
+  wire VPWR = 1'b1;
+  wire VGND = 1'b0;
+`endif
 
   // Replace tt_um_example with your module name:
   tt_um_z2a_rgb_mixer tt_um_z2a_rgb_mixer (
 
       // Include power ports for the Gate Level test:
+	`ifdef GL_TEST
+	      .VPWR(VPWR),
+	      .VGND(VGND),
+	`endif
 
       .ui_in  ({debug_mode, enc2_b, enc2_a, enc1_b, enc1_a, enc0_b, enc0_a}),    // Dedicated inputs
       .uo_out (uo_out),   // Dedicated outputs
